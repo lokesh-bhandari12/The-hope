@@ -1,0 +1,218 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#F8F8F3">
+    <title>Create account | The Hope</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        sage: "#718773",
+                        forest: "#253D32",
+                        cream: "#F8F8F3",
+                        lavender: "#EAE7F4",
+                        line: "#E7E9DF"
+                    },
+                    fontFamily: {
+                        sans: ["DM Sans", "sans-serif"],
+                        display: ["DM Serif Display", "serif"]
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        body { font-family: "DM Sans", sans-serif; }
+        .enter { animation: appear .6s ease both; }
+        @keyframes appear {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        input:focus {
+            outline: 2px solid #718773;
+            outline-offset: 1px;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen bg-cream text-forest">
+
+    <header class="border-b border-line">
+        <nav class="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-5 sm:px-8">
+            <a href="index.html" class="flex items-center gap-2.5">
+                <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-forest text-lg text-white">✳</span>
+                <span class="font-display text-2xl">the hope<span class="text-sage">.</span></span>
+            </a>
+            <a href="login.html" class="text-sm font-medium text-forest/70 transition hover:text-sage">
+                Already have an account? <span class="text-forest underline underline-offset-4">Log in</span>
+            </a>
+        </nav>
+    </header>
+
+    <main class="mx-auto grid min-h-[calc(100vh-73px)] max-w-7xl items-center gap-12 px-5 py-12 sm:px-8 lg:grid-cols-2 lg:gap-20 lg:px-16">
+
+        <section class="enter hidden lg:block">
+            <div class="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#E5EBDD] text-2xl">✳</div>
+            <p class="mb-4 text-xs font-semibold uppercase tracking-[0.22em] text-sage">A space for you</p>
+            <h1 class="max-w-lg font-display text-6xl leading-[1.12]">
+                Your journey deserves a <span class="italic text-sage">gentle beginning.</span>
+            </h1>
+            <p class="mt-6 max-w-md text-base leading-8 text-forest/65">
+                Create your personal space to reflect, check in with yourself,
+                and take small steps toward your well-being.
+            </p>
+
+            <div class="mt-10 space-y-4 text-sm text-forest/75">
+                <p class="flex items-center gap-3"><span class="text-sage">✓</span> A personal daily wellness check-in</p>
+                <p class="flex items-center gap-3"><span class="text-sage">✓</span> A supportive AI companion</p>
+                <p class="flex items-center gap-3"><span class="text-sage">✓</span> Helpful activities and resources</p>
+            </div>
+
+            <div class="mt-12 rounded-2xl border border-line bg-white/60 p-5">
+                <p class="font-display text-xl italic">"Small steps still count."</p>
+                <p class="mt-2 text-xs text-muted">A gentle reminder from The Hope</p>
+            </div>
+        </section>
+
+        <section class="enter mx-auto w-full max-w-md">
+            <div class="mb-7 lg:hidden">
+                <p class="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-sage">Your space, your pace</p>
+                <h1 class="font-display text-4xl">Begin with a little hope.</h1>
+            </div>
+
+            <div class="rounded-3xl border border-line bg-white p-6 shadow-[0_12px_40px_rgba(37,61,50,0.05)] sm:p-9">
+                <div class="mb-7">
+                    <p class="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-sage">Create account</p>
+                    <h2 class="font-display text-3xl">Let's get started.</h2>
+                    <p class="mt-2 text-sm leading-6 text-forest/60">A few details to create your personal space.</p>
+                </div>
+
+                <form id="register-form" class="space-y-5">
+                    <div>
+                        <label for="name" class="mb-2 block text-sm font-medium">Your name</label>
+                        <input id="name" name="name" type="text" autocomplete="name" required maxlength="80" placeholder="How should we call you?" class="w-full rounded-xl border border-line bg-cream px-4 py-3.5 text-sm placeholder:text-muted/70">
+                    </div>
+
+                    <div>
+                        <label for="email" class="mb-2 block text-sm font-medium">Email address</label>
+                        <input id="email" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com" class="w-full rounded-xl border border-line bg-cream px-4 py-3.5 text-sm placeholder:text-muted/70">
+                    </div>
+
+                    <div>
+                        <label for="password" class="mb-2 block text-sm font-medium">Password</label>
+                        <div class="relative">
+                            <input id="password" name="password" type="password" autocomplete="new-password" required minlength="8" maxlength="128" placeholder="At least 8 characters" class="w-full rounded-xl border border-line bg-cream px-4 py-3.5 pr-16 text-sm placeholder:text-muted/70">
+                            <button type="button" data-toggle-password="password" class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-medium text-sage">Show</button>
+                        </div>
+                        <p class="mt-2 text-xs leading-5 text-muted">Use at least 8 characters. Avoid reusing another account's password.</p>
+                    </div>
+
+                    <p id="register-error" role="alert" class="hidden rounded-xl bg-red-50 p-3 text-sm text-red-700"></p>
+
+                    <button type="submit" class="w-full rounded-xl bg-forest px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-sage">
+                        Create my account <span class="ml-1">→</span>
+                    </button>
+
+                    <p class="text-center text-xs leading-6 text-muted">
+                        Your wellness information is personal. We'll handle it with care.
+                    </p>
+                </form>
+
+                <div class="my-6 flex items-center gap-3">
+                    <div class="h-px flex-1 bg-line"></div>
+                    <span class="text-xs text-muted">Already registered?</span>
+                    <div class="h-px flex-1 bg-line"></div>
+                </div>
+
+                <a href="login.html" class="block rounded-xl border border-line px-5 py-3.5 text-center text-sm font-semibold transition hover:bg-cream">
+                    Log in to your account
+                </a>
+            </div>
+
+            <p class="mt-6 text-center text-xs text-muted">
+                <a href="index.html" class="hover:text-sage">← Back to The Hope</a>
+            </p>
+        </section>
+    </main>
+
+    
+
+<script>
+    const registerForm = document.getElementById("register-form");
+    const registerError = document.getElementById("register-error");
+
+    registerForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        registerError.classList.add("hidden");
+        registerError.textContent = "";
+
+        const formData = new FormData(registerForm);
+
+        const payload = {
+            name: String(formData.get("name") || "").trim(),
+            email: String(formData.get("email") || "").trim(),
+            password: String(formData.get("password") || "")
+        };
+
+        try {
+            const response = await fetch(
+                "http://127.0.0.1:8000/api/auth/register",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    credentials: "include",
+                    body: JSON.stringify(payload)
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(
+                    data.detail || "Registration failed. Please try again."
+                );
+            }
+
+            window.location.href = "login.html";
+        } catch (error) {
+            registerError.textContent =
+                error.message === "Failed to fetch"
+                    ? "Cannot connect to the server. Please check that the backend is running."
+                    : error.message;
+
+            registerError.classList.remove("hidden");
+        }
+    });
+
+    document.querySelectorAll("[data-toggle-password]").forEach((button) => {
+        button.addEventListener("click", () => {
+            const input = document.getElementById(
+                button.dataset.togglePassword
+            );
+
+            if (!input) return;
+
+            const reveal = input.type === "password";
+            input.type = reveal ? "text" : "password";
+            button.textContent = reveal ? "Hide" : "Show";
+        });
+    });
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Find Support | The Hope</title>
+    <meta name="description" content="Explore mental health support services and helpful resources with The Hope.">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #faf9f6;
+            color: #243b32;
+        }
+
+        .serif {
+            font-family: 'DM Serif Display', serif;
+        }
+
+        .support-card {
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .support-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 35px rgba(36, 59, 50, 0.08);
+        }
+
+        .soft-orb {
+            background: radial-gradient(
+                circle,
+                rgba(198, 218, 197, 0.65),
+                rgba(250, 249, 246, 0) 70%
+            );
+        }
+
+        .support-link {
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    
+    <!-- Navigation -->
+    <header class="sticky top-0 z-50 border-b border-[#e8e9e0] bg-cream/90 backdrop-blur-lg">
+        <nav class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+
+            <a href="index.html" class="flex items-center gap-2.5">
+                <span class="flex h-10 w-10 items-center justify-center rounded-2xl bg-forest text-xl text-white">
+                    ✳
+                </span>
+
+                <span class="text-xl font-bold">
+                    the hope<span class="text-sage">.</span>
+                </span>
+            </a>
+
+            <a href="index.html"
+               class="rounded-full border border-forest/15 px-5 py-2.5 text-sm font-semibold transition hover:bg-forest hover:text-white">
+                ← Back home
+            </a>
+
+        </nav>
+    </header>
+
+
+    <main>
+
+        <!-- Hero -->
+        <section class="relative overflow-hidden">
+            <div class="soft-orb absolute -top-20 right-0 w-96 h-96 pointer-events-none"></div>
+
+            <div class="relative max-w-7xl mx-auto px-6 pt-16 pb-14 md:pt-24 md:pb-20">
+
+                <p class="text-sm font-semibold uppercase tracking-[0.18em] text-[#6c9276] mb-5">
+                    You don't have to do it alone
+                </p>
+
+                <h1 class="serif text-4xl md:text-6xl leading-tight max-w-3xl">
+                    Finding support is a
+                    <span class="text-[#759b7c]">strong first step.</span>
+                </h1>
+
+                <p class="mt-6 max-w-xl text-[#68766d] leading-7">
+                    Whether you need someone to talk to, professional guidance,
+                    or urgent assistance, there are people and services that can help.
+                </p>
+
+                <div class="mt-8 flex flex-wrap gap-3">
+                    <a href="#support-options"
+                       class="rounded-full bg-[#315c4c] text-white px-6 py-3 text-sm font-semibold hover:bg-[#244637] transition">
+                        Explore support options →
+                    </a>
+
+                    <a href="#emergency"
+                       class="rounded-full border border-[#dcded4] px-6 py-3 text-sm font-semibold hover:bg-white transition">
+                        Emergency help
+                    </a>
+                </div>
+
+                <div class="mt-12 flex items-start gap-3 max-w-xl rounded-2xl bg-[#edf2e9] p-4">
+                    <span class="text-xl" aria-hidden="true">🌿</span>
+                    <p class="text-sm leading-6 text-[#526a59]">
+                        You deserve to be heard without judgment. Asking for help
+                        is okay, even when you aren't sure where to begin.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- Support options -->
+        <section id="support-options" class="py-16 md:py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-6">
+
+                <div class="mb-10">
+                    <p class="text-sm font-semibold uppercase tracking-widest text-[#759b7c]">
+                        Ways to get help
+                    </p>
+
+                    <h2 class="serif text-3xl md:text-4xl mt-3">
+                        Start where you feel comfortable.
+                    </h2>
+
+                    <p class="mt-3 text-[#68766d] max-w-xl leading-7">
+                        You can choose the kind of support that feels right for you.
+                        There is no need to figure everything out at once.
+                    </p>
+                </div>
+
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+
+                    <!-- Helpline -->
+                    <article class="support-card rounded-3xl border border-[#e9e8e0] bg-[#faf9f6] p-7">
+
+                        <div class="w-12 h-12 rounded-2xl bg-[#e3ede0] flex items-center justify-center text-2xl"
+                             aria-hidden="true">
+                            ☎
+                        </div>
+
+                        <h3 class="text-xl font-semibold mt-5">Talk to a counsellor</h3>
+
+                        <p class="mt-3 text-sm text-[#68766d] leading-6">
+                            Connect with India's Tele-MANAS service for mental-health
+                            counselling and support over the phone.
+                        </p>
+
+                        <div class="mt-5 rounded-2xl bg-white border border-[#e9e8e0] p-4">
+                            <p class="text-xs text-[#68766d]">National mental-health helpline</p>
+                            <p class="text-2xl font-semibold mt-1">14416</p>
+                            <p class="text-xs text-[#68766d] mt-1">
+                                Free, confidential support · 24/7
+                            </p>
+                        </div>
+
+                    </article>
+
+
+                    <!-- Trusted person -->
+                    <article class="support-card rounded-3xl border border-[#e9e8e0] bg-[#faf9f6] p-7">
+
+                        <div class="w-12 h-12 rounded-2xl bg-[#eee7f6] flex items-center justify-center text-2xl"
+                             aria-hidden="true">
+                            ♡
+                        </div>
+
+                        <h3 class="text-xl font-semibold mt-5">Reach out to someone</h3>
+
+                        <p class="mt-3 text-sm text-[#68766d] leading-6">
+                            A trusted friend, family member, teacher or college
+                            counsellor may be a good place to start.
+                        </p>
+
+                        <div class="mt-5 rounded-2xl bg-white border border-[#e9e8e0] p-4">
+                            <p class="text-sm font-medium">Not sure what to say?</p>
+                            <p class="text-sm text-[#68766d] mt-2 leading-6">
+                                "I've been having a difficult time lately.
+                                Could we talk for a little while?"
+                            </p>
+                        </div>
+
+                        <button type="button"
+                                id="copy-message"
+                                class="support-link mt-5 w-full rounded-full border border-[#dcded4] px-5 py-3 text-sm font-semibold hover:bg-[#edf2e9]">
+                            Copy this message
+                        </button>
+
+                        <p id="copy-status" class="text-xs mt-3 text-[#52775c]" aria-live="polite"></p>
+
+                    </article>
+
+
+                    <!-- Professional help -->
+                    <article class="support-card rounded-3xl border border-[#e9e8e0] bg-[#faf9f6] p-7">
+
+                        <div class="w-12 h-12 rounded-2xl bg-[#f6e9dc] flex items-center justify-center text-2xl"
+                             aria-hidden="true">
+                            ✳
+                        </div>
+
+                        <h3 class="text-xl font-semibold mt-5">Find professional help</h3>
+
+                        <p class="mt-3 text-sm text-[#68766d] leading-6">
+                            A qualified mental-health professional can help you
+                            explore your concerns and discuss suitable support.
+                        </p>
+
+                        <ul class="mt-5 space-y-3 text-sm text-[#68766d]">
+                            <li>✓ Look for qualified professionals.</li>
+                            <li>✓ Ask about fees and availability.</li>
+                            <li>✓ Choose a service you feel comfortable with.</li>
+                        </ul>
+
+                        <a href="https://telemanas.mohfw.gov.in/"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="support-link mt-6 inline-flex items-center justify-center w-full rounded-full border border-[#dcded4] px-5 py-3 text-sm font-semibold hover:bg-[#edf2e9]">
+                            Explore official support →
+                        </a>
+
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Emergency -->
+        <section id="emergency" class="py-16 md:py-20">
+            <div class="max-w-7xl mx-auto px-6">
+
+                <div class="rounded-[2rem] bg-[#f4e8e4] p-7 md:p-12">
+
+                    <div class="max-w-3xl">
+
+                        <p class="text-sm font-semibold uppercase tracking-widest text-[#9b6257]">
+                            Immediate assistance
+                        </p>
+
+                        <h2 class="serif text-3xl md:text-4xl mt-3">
+                            Need urgent help right now?
+                        </h2>
+
+                        <p class="mt-4 text-[#765f59] leading-7">
+                            If you or someone else is in immediate danger, contact
+                            emergency services or go to the nearest emergency department.
+                            Please don't wait for a reply from this website.
+                        </p>
+
+                        <div class="mt-7 bg-white/80 rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5">
+
+                            <div>
+                                <p class="text-sm text-[#765f59]">India's emergency number</p>
+                                <p class="text-4xl font-semibold mt-1">112</p>
+                                <p class="text-sm text-[#765f59] mt-2">
+                                    Police, fire and medical emergencies
+                                </p>
+                            </div>
+
+
+                        </div>
+
+                        <p class="text-xs text-[#765f59] mt-5 leading-5">
+                            Emergency services are for urgent situations. For mental-health
+                            counselling in India, you can also call Tele-MANAS at 14416.
+                        </p>
+
+                        <a href="https://112.gov.in/"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="inline-block mt-3 text-sm text-[#8b4d43] underline underline-offset-4">
+                            Official emergency services information
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Gentle reminder -->
+        <section class="pb-20">
+            <div class="max-w-3xl mx-auto px-6 text-center">
+
+                <div class="text-3xl" aria-hidden="true">🌱</div>
+
+                <h2 class="serif text-3xl mt-4">
+                    One small step is enough.
+                </h2>
+
+                <p class="mt-4 text-[#68766d] leading-7">
+                    You don't have to explain everything perfectly or solve everything
+                    today. Reaching out can begin with just one conversation.
+                </p>
+
+                <a href="companion.html"
+                   class="inline-flex mt-7 rounded-full bg-[#315c4c] text-white px-6 py-3 text-sm font-semibold hover:bg-[#244637] transition">
+                    Return to The Hope →
+                </a>
+
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="border-t border-[#e9e8e0] py-7">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row justify-between gap-3 text-sm text-[#68766d]">
+            <p>© 2026 The Hope. A little space to breathe.</p>
+            <p>Supportive information, not a substitute for professional care.</p>
+        </div>
+    </footer>
+
+    <script src="support.js"></script>
+</body>
+</html>

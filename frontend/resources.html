@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Resources | The Hope</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sage: "#7B9275",
+            forest: "#293C30",
+            cream: "#FAF9F6",
+            muted: "#777D73"
+          },
+          fontFamily: {
+            sans: ["DM Sans", "sans-serif"],
+            serif: ["DM Serif Display", "serif"]
+          }
+        }
+      }
+    }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="bg-cream font-sans text-forest antialiased">
+
+  <!-- Navbar -->
+
+    <!-- Navigation -->
+    <header class="sticky top-0 z-50 border-b border-[#e8e9e0] bg-cream/90 backdrop-blur-lg">
+        <nav class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+
+            <a href="index.html" class="flex items-center gap-2.5">
+                <span class="flex h-10 w-10 items-center justify-center rounded-2xl bg-forest text-xl text-white">
+                    ✳
+                </span>
+
+                <span class="text-xl font-bold">
+                    the hope<span class="text-sage">.</span>
+                </span>
+            </a>
+
+            <a href="index.html"
+               class="rounded-full border border-forest/15 px-5 py-2.5 text-sm font-semibold transition hover:bg-forest hover:text-white">
+                ← Back home
+            </a>
+
+        </nav>
+    </header>
+
+  <!-- Hero -->
+
+  <main class="mx-auto max-w-7xl px-6 pb-16 pt-12 sm:pt-16 lg:px-10">
+
+
+<section class="animate-fade-up mb-10 max-w-2xl">
+
+  <p class="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-sage">
+    A little guidance
+  </p>
+
+  <h1 class="font-serif text-4xl leading-tight sm:text-5xl md:text-6xl">
+    A few words can<br class="hidden sm:block">
+    make things lighter.
+  </h1>
+
+  <p class="mt-5 max-w-lg text-sm leading-7 text-muted sm:text-base">
+    Explore gentle, practical guidance for everyday challenges.
+    Take what helps, and leave the rest.
+  </p>
+
+</section>
+
+
+<!-- Search -->
+<section class="mb-7">
+
+  <label for="resource-search" class="sr-only">
+    Search wellness resources
+  </label>
+
+  <div class="flex max-w-xl items-center gap-3 rounded-2xl border border-[#e7e8df] bg-white px-4 py-3.5 transition focus-within:border-sage">
+
+    <svg
+      class="h-5 w-5 shrink-0 text-[#899184]"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.7"
+      aria-hidden="true"
+    >
+      <circle cx="11" cy="11" r="7"></circle>
+      <path d="m16 16 4 4"></path>
+    </svg>
+
+    <input
+      id="resource-search"
+      type="search"
+      placeholder="Search stress, sleep, self-care..."
+      class="w-full bg-transparent text-sm outline-none placeholder:text-[#a0a49b]"
+    >
+
+  </div>
+
+</section>
+
+
+<!-- Category Filters -->
+<section class="mb-8">
+
+  <div class="flex flex-wrap gap-2" id="category-filters">
+
+    <button
+      type="button"
+      data-category="all"
+      aria-pressed="true"
+      class="filter-btn rounded-full bg-forest px-5 py-2.5 text-sm font-medium text-white transition"
+    >
+      All resources
+    </button>
+
+    <button
+      type="button"
+      data-category="stress"
+      aria-pressed="false"
+      class="filter-btn rounded-full border border-[#e5e6dc] bg-white px-5 py-2.5 text-sm text-[#697064] transition hover:border-sage"
+    >
+      Stress
+    </button>
+
+    <button
+      type="button"
+      data-category="sleep"
+      aria-pressed="false"
+      class="filter-btn rounded-full border border-[#e5e6dc] bg-white px-5 py-2.5 text-sm text-[#697064] transition hover:border-sage"
+    >
+      Sleep
+    </button>
+
+    <button
+      type="button"
+      data-category="self-care"
+      aria-pressed="false"
+      class="filter-btn rounded-full border border-[#e5e6dc] bg-white px-5 py-2.5 text-sm text-[#697064] transition hover:border-sage"
+    >
+      Self-care
+    </button>
+
+    <button
+      type="button"
+      data-category="emotions"
+      aria-pressed="false"
+      class="filter-btn rounded-full border border-[#e5e6dc] bg-white px-5 py-2.5 text-sm text-[#697064] transition hover:border-sage"
+    >
+      Emotions
+    </button>
+
+  </div>
+
+</section>
+
+
+<!-- Results Heading -->
+<section class="mb-5 flex items-end justify-between gap-4">
+
+  <div>
+    <h2 class="font-serif text-2xl sm:text-3xl">
+      Explore the library
+    </h2>
+
+    <p class="mt-1 text-sm text-muted">
+      Small steps, at your own pace.
+    </p>
+  </div>
+
+  <span id="resource-count" class="shrink-0 text-xs text-muted">
+    6 resources
+  </span>
+
+</section>
+
+
+<!-- Resource Cards -->
+<section
+  id="resource-grid"
+  class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
+  aria-live="polite"
+>
+
+  <!-- Resource 1 -->
+  <article
+    class="resource-card group rounded-3xl border border-[#eeeee7] bg-white p-6 transition duration-300 hover:-translate-y-1 hover:shadow-lg"
+    data-category="stress"
+    data-title="When everything feels overwhelming"
+    data-description="Simple ways to pause, organise your thoughts and approach a stressful day."
+  >
+
+    <div class="mb-7 flex items-center justify-between">
+      <span class="rounded-full bg-[#edf1e8] px-3 py-1.5 text-xs font-medium text-[#61745c]">
+        Stress
+      </span>
+
+      <span class="text-xl text-[#9ba995]" aria-hidden="true">↗</span>
+    </div>
+
+    <h3 class="text-lg font-semibold leading-7">
+      When everything feels overwhelming
+    </h3>
+
+    <p class="mt-3 text-sm leading-6 text-muted">
+      Simple ways to pause, organise your thoughts and approach a stressful day.
+    </p>
+
+    <div class="mt-6 flex items-center justify-between border-t border-[#f0f0e9] pt-4">
+      <span class="text-xs text-muted">4 min read</span>
+
+      <button
+        type="button"
+        class="read-resource text-sm font-semibold text-[#536b52] transition group-hover:translate-x-1"
+        data-resource="0"
+      >
+        Read guide →
+      </button>
+    </div>
+
+  </article>
+
+
+  <!-- Resource 2 -->
+  <article
+    class="resource-card group rounded-3xl border border-[#eeeee7] bg-white p-6 transition duration-300 hover:-translate-y-1 hover:shadow-lg"
+    data-category="sleep"
+    data-title="Creating a gentler bedtime"
+    data-description="Build a calming evening routine and give yourself time to unwind."
+  >
+
+    <div class="mb-7 flex items-center justify-between">
+      <span class="rounded-full bg-[#eeeaf6] px-3 py-1.5 text-xs font-medium text-[#786b99]">
+        Sleep
+      </span>
+
+      <span class="text-xl text-[#a59ab9]" aria-hidden="true">☾</span>
+    </div>
+
+    <h3 class="text-lg font-semibold leading-7">
+      Creating a gentler bedtime
+    </h3>
+
+    <p class="mt-3 text-sm leading-6 text-muted">
+      Build a calming evening routine and give yourself time to unwind.
+    </p>
+
+    <div class="mt-6 flex items-center justify-between border-t border-[#f0f0e9] pt-4">
+      <span class="text-xs text-muted">3 min read</span>
+
+      <button
+        type="button"
+        class="read-resource text-sm font-semibold text-[#536b52] transition group-hover:translate-x-1"
+        data-resource="1"
+      >
+        Read guide →
+      </button>
+    </div>
+
+  </article>
+
+
+  <!-- Resource 3 -->
+  <article
+    class="resource-card group rounded-3xl border border-[#eeeee7] bg-white p-6 transition duration-300 hover:-translate-y-1 hover:shadow-lg"
+    data-category="self-care"
+    data-title="Making time for yourself"
+    data-description="Discover small, realistic ways to make space for your own needs."
+  >
+
+    <div class="mb-7 flex items-center justify-between">
+      <span class="rounded-full bg-[#f8eee3] px-3 py-1.5 text-xs font-medium text-[#a17c55]">
+        Self-care
+      </span>
+
+      <span class="text-xl text-[#c2a17b]" aria-hidden="true">✳</span>
+    </div>
+
+    <h3 class="text-lg font-semibold leading-7">
+      Making time for yourself
+    </h3>
+
+    <p class="mt-3 text-sm leading-6 text-muted">
+      Discover small, realistic ways to make space for your own needs.
+    </p>
+
+    <div class="mt-6 flex items-center justify-between border-t border-[#f0f0e9] pt-4">
+      <span class="text-xs text-muted">3 min read</span>
+
+      <button
+        type="button"
+        class="read-resource text-sm font-semibold text-[#536b52] transition group-hover:translate-x-1"
+        data-resource="2"
+      >
+        Read guide →
+      </button>
+    </div>
+
+  </article>
+
+
+  <!-- Resource 4 -->
+  <article
+    class="resource-card group rounded-3xl border border-[#eeeee7] bg-white p-6 transition duration-300 hover:-translate-y-1 hover:shadow-lg"
+    data-category="emotions"
+    data-title="Understanding difficult feelings"
+    data-description="A gentle introduction to noticing emotions without judging yourself."
+  >
+
+    <div class="mb-7 flex items-center justify-between">
+      <span class="rounded-full bg-[#f6e9e8] px-3 py-1.5 text-xs font-medium text-[#a36e6a]">
+        Emotions
+      </span>
+
+      <span class="text-xl text-[#c49a95]" aria-hidden="true">♡</span>
+    </div>
+
+    <h3 class="text-lg font-semibold leading-7">
+      Understanding difficult feelings
+    </h3>
+
+    <p class="mt-3 text-sm leading-6 text-muted">
+      A gentle introduction to noticing emotions without judging yourself.
+    </p>
+
+    <div class="mt-6 flex items-center justify-between border-t border-[#f0f0e9] pt-4">
+      <span class="text-xs text-muted">4 min read</span>
+
+      <button
+        type="button"
+        class="read-resource text-sm font-semibold text-[#536b52] transition group-hover:translate-x-1"
+        data-resource="3"
+      >
+        Read guide →
+      </button>
+    </div>
+
+  </article>
+
+
+  <!-- Resource 5 -->
+  <article
+    class="resource-card group rounded-3xl border border-[#eeeee7] bg-white p-6 transition duration-300 hover:-translate-y-1 hover:shadow-lg"
+    data-category="stress"
+    data-title="Taking a mindful pause"
+    data-description="Use a short pause to notice your surroundings and return to the present."
+  >
+
+    <div class="mb-7 flex items-center justify-between">
+      <span class="rounded-full bg-[#edf1e8] px-3 py-1.5 text-xs font-medium text-[#61745c]">
+        Stress
+      </span>
+
+      <span class="text-xl text-[#9ba995]" aria-hidden="true">○</span>
+    </div>
+
+    <h3 class="text-lg font-semibold leading-7">
+      Taking a mindful pause
+    </h3>
+
+    <p class="mt-3 text-sm leading-6 text-muted">
+      Use a short pause to notice your surroundings and return to the present.
+    </p>
+
+    <div class="mt-6 flex items-center justify-between border-t border-[#f0f0e9] pt-4">
+      <span class="text-xs text-muted">2 min read</span>
+
+      <button
+        type="button"
+        class="read-resource text-sm font-semibold text-[#536b52] transition group-hover:translate-x-1"
+        data-resource="4"
+      >
+        Read guide →
+      </button>
+    </div>
+
+  </article>
+
+
+  <!-- Resource 6 -->
+  <article
+    class="resource-card group rounded-3xl border border-[#eeeee7] bg-white p-6 transition duration-300 hover:-translate-y-1 hover:shadow-lg"
+    data-category="self-care"
+    data-title="Being kinder to yourself"
+    data-description="Practice a more understanding inner voice, especially on difficult days."
+  >
+
+    <div class="mb-7 flex items-center justify-between">
+      <span class="rounded-full bg-[#f8eee3] px-3 py-1.5 text-xs font-medium text-[#a17c55]">
+        Self-care
+      </span>
+
+      <span class="text-xl text-[#c2a17b]" aria-hidden="true">✿</span>
+    </div>
+
+    <h3 class="text-lg font-semibold leading-7">
+      Being kinder to yourself
+    </h3>
+
+    <p class="mt-3 text-sm leading-6 text-muted">
+      Practice a more understanding inner voice, especially on difficult days.
+    </p>
+
+    <div class="mt-6 flex items-center justify-between border-t border-[#f0f0e9] pt-4">
+      <span class="text-xs text-muted">3 min read</span>
+
+      <button
+        type="button"
+        class="read-resource text-sm font-semibold text-[#536b52] transition group-hover:translate-x-1"
+        data-resource="5"
+      >
+        Read guide →
+      </button>
+    </div>
+
+  </article>
+
+</section>
+
+
+<!-- Empty State -->
+<div id="empty-state" class="hidden py-16 text-center">
+
+  <div class="mb-4 text-3xl text-sage" aria-hidden="true">○</div>
+
+  <h3 class="font-serif text-2xl">Nothing found just yet.</h3>
+
+  <p class="mt-2 text-sm text-muted">
+    Try another search or choose a different category.
+  </p>
+
+  <button
+    id="clear-search"
+    type="button"
+    class="mt-5 rounded-full bg-forest px-5 py-2.5 text-sm text-white transition hover:bg-[#405944]"
+  >
+    Clear filters
+  </button>
+
+</div>
+
+
+<!-- Gentle Reminder -->
+<section class="mt-12 rounded-3xl bg-[#EDF0E7] px-6 py-7 sm:px-8">
+
+  <p class="text-xs font-bold uppercase tracking-[0.18em] text-sage">
+    A gentle reminder
+  </p>
+
+  <div class="mt-3 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+
+    <p class="max-w-xl font-serif text-xl leading-relaxed sm:text-2xl">
+      You don't have to figure everything out today.
+    </p>
+
+    <a
+      href="activities.html#breathing"
+      class="inline-flex w-fit items-center gap-2 text-sm font-semibold text-forest transition hover:gap-3"
+    >
+      Take a little pause <span>↗</span>
+    </a>
+
+  </div>
+
+</section>
+
+
+  </main>
+
+  <!-- Resource Reading Modal -->
+
+  <div
+    id="resource-modal"
+    class="fixed inset-0 z-[60] hidden items-center justify-center bg-[#1d2a20]/40 p-4 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+  >
+
+<div class="max-h-[85vh] w-full max-w-xl overflow-y-auto rounded-3xl bg-cream p-6 shadow-2xl sm:p-9">
+
+  <div class="mb-6 flex items-start justify-between gap-4">
+
+    <span
+      id="modal-category"
+      class="rounded-full bg-[#E5EBDD] px-3 py-1.5 text-xs font-medium text-[#536b52]"
+    >
+      Resource
+    </span>
+
+    <button
+      id="close-modal"
+      type="button"
+      aria-label="Close resource"
+      class="flex h-9 w-9 items-center justify-center rounded-full bg-white text-xl transition hover:bg-[#edf0e7]"
+    >
+      ×
+    </button>
+
+  </div>
+
+  <h2 id="modal-title" class="font-serif text-3xl leading-tight sm:text-4xl">
+    Resource title
+  </h2>
+
+  <div
+    id="modal-content"
+    class="mt-5 space-y-4 text-sm leading-7 text-muted"
+  ></div>
+
+  <p class="mt-6 border-t border-[#e8e8df] pt-4 text-xs leading-5 text-muted">
+    These guides offer general well-being information, not a diagnosis or a substitute for professional care.
+  </p>
+
+  <button
+    id="modal-done"
+    type="button"
+    class="mt-5 rounded-full bg-forest px-6 py-3 text-sm font-medium text-white transition hover:bg-[#405944]"
+  >
+    Done reading
+  </button>
+
+</div>
+
+  </div>
+
+  <!-- Footer -->
+
+  <footer class="border-t border-[#e9e9e1] px-6 py-6">
+
+<div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 text-center sm:flex-row sm:text-left">
+
+  <a href="index.html" class="font-serif text-xl">
+    the hope<span class="text-sage">.</span>
+  </a>
+
+  <p class="text-xs text-muted">
+    A gentle space to pause, reflect, and begin again.
+  </p>
+
+</div>
+
+
+  </footer>
+
+  <script src="resources.js"></script>
+
+</body>
+</html>

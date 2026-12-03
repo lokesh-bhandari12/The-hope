@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>The Hope | Your Space to Feel Better</title>
+    <meta name="description" content="A calm and supportive space for your mental well-being. Check in with yourself, explore helpful activities, and find support.">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        sage: "#718773",
+                        forest: "#253D32",
+                        cream: "#F8F8F3",
+                        lavender: "#EAE7F4",
+                        peach: "#F5E6D9"
+                    },
+                    fontFamily: {
+                        sans: ["DM Sans", "sans-serif"],
+                        serif: ["DM Serif Display", "serif"]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-cream font-sans text-forest antialiased">
+
+    <!-- Navigation -->
+    <header class="sticky top-0 z-50 border-b border-[#e8e9e0] bg-cream/90 backdrop-blur-lg">
+        <nav class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-10">
+
+            <a href="index.html" class="flex items-center gap-2.5" aria-label="The Hope home">
+                <span class="flex h-10 w-10 items-center justify-center rounded-2xl bg-forest text-xl text-white">
+                    ✳
+                </span>
+
+                <span class="text-xl font-bold tracking-tight">the hope<span class="text-sage">.</span></span>
+            </a>
+
+            <div id="nav-menu"
+                 class="nav-menu absolute left-0 right-0 top-full hidden flex-col gap-5 border-b border-[#e8e9e0] bg-cream px-6 py-6 md:static md:flex md:flex-row md:items-center md:gap-8 md:border-0 md:bg-transparent md:p-0">
+                
+                <a href="#home" class="nav-link">Home</a>
+                <a href="#check-in" class="nav-link">Daily Check-in</a>
+                <a href="#activities" class="nav-link">Activities</a>
+                <a href="#companion" class="nav-link">AI Companion</a>
+                <a href="#resources" class="nav-link">Resources</a>
+
+                
+<div class="flex flex-wrap items-center gap-3">
+    <span id="user-name"
+          class="text-sm font-semibold text-forest"
+          aria-live="polite"></span>
+
+    <div id="auth-links" class="flex items-center gap-3">
+        <a href="login.html"
+           class="rounded-full border border-forest/20 px-5 py-2.5 text-sm font-semibold transition hover:bg-forest hover:text-white">
+            Sign in
+        </a>
+    </div>
+</div>
+
+            </div>
+
+            <button id="menu-toggle"
+                    class="flex h-10 w-10 items-center justify-center rounded-xl border border-forest/10 text-xl md:hidden"
+                    aria-label="Toggle navigation"
+                    aria-expanded="false"
+                    aria-controls="nav-menu">
+                ☰
+            </button>
+        </nav>
+    </header>
+
+
+    <main>
+
+        <!-- Hero Section -->
+        <section id="home" class="hero-section mx-auto max-w-7xl px-6 py-16 md:py-24 lg:px-10">
+
+            <div class="grid items-center gap-12 md:grid-cols-2 md:gap-16">
+
+                <!-- Hero Text -->
+                <div class="fade-up">
+
+                    <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-sage/20 bg-white/70 px-4 py-2 text-sm text-sage">
+                        <span class="h-2 w-2 rounded-full bg-sage"></span>
+                        A little space just for you
+                    </div>
+
+                    <h1 class="max-w-xl font-serif text-5xl leading-[1.12] tracking-tight sm:text-6xl lg:text-7xl">
+                        You don't have to
+                        <span class="text-sage">figure it all</span>
+                        out today.
+                    </h1>
+
+                    <p class="mt-6 max-w-lg text-base leading-8 text-[#70776d] md:text-lg">
+                        Life can feel overwhelming sometimes. Take a breath, check in with yourself, and find your next small step forward.
+                    </p>
+
+                    <div class="mt-9 flex flex-wrap items-center gap-4">
+
+                        <a href="#check-in"
+                           class="inline-flex items-center gap-3 rounded-full bg-forest px-7 py-4 text-sm font-semibold text-white transition duration-300 hover:-translate-y-1 hover:bg-sage">
+                            Check in with yourself
+                            <span aria-hidden="true">↗</span>
+                        </a>
+
+                        <a href="#activities"
+                           class="rounded-full px-5 py-4 text-sm font-semibold transition hover:bg-white">
+                            Explore activities
+                        </a>
+
+                    </div>
+
+                    <div class="mt-10 flex items-center gap-3 text-sm text-[#7a8076]">
+                        <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#E6EBDD] text-sage">♡</span>
+                        A judgment-free space, at your own pace.
+                    </div>
+
+                </div>
+
+
+                <!-- Decorative Wellness Card -->
+                <div class="hero-art relative mx-auto w-full max-w-md fade-up">
+
+                    <div class="absolute -right-3 top-10 h-24 w-24 rounded-full bg-lavender/80 blur-2xl"></div>
+                    <div class="absolute -bottom-2 -left-3 h-28 w-28 rounded-full bg-[#E5EAD8] blur-2xl"></div>
+
+                    <div class="relative overflow-hidden rounded-[2rem] border border-white/80 bg-white/80 p-7 shadow-[0_24px_70px_rgba(37,61,50,0.08)] sm:p-9">
+
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-semibold text-[#858a80]">A gentle reminder</span>
+                            <span class="text-xl text-sage">✳</span>
+                        </div>
+
+                        <div class="my-10 flex justify-center">
+                            <div class="breathing-circle flex h-48 w-48 items-center justify-center rounded-full bg-[#E9EDE2] sm:h-56 sm:w-56">
+                                <div class="flex h-36 w-36 items-center justify-center rounded-full bg-[#D5DFCE] sm:h-44 sm:w-44">
+                                    <div class="flex h-24 w-24 items-center justify-center rounded-full bg-sage text-4xl text-white sm:h-28 sm:w-28">
+                                        ☼
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="text-center">
+                            <h2 class="font-serif text-3xl">Slow down.</h2>
+                            <p class="mt-3 text-sm leading-6 text-[#7b8178]">
+                                You are allowed to pause.<br>
+                                You are allowed to begin again.
+                            </p>
+                        </div>
+
+                        <div class="mt-8 flex items-center justify-center gap-2">
+                            <span class="h-1.5 w-6 rounded-full bg-sage"></span>
+                            <span class="h-1.5 w-2 rounded-full bg-[#d9ddd3]"></span>
+                            <span class="h-1.5 w-2 rounded-full bg-[#d9ddd3]"></span>
+                        </div>
+
+                    </div>
+
+                    <div class="floating-note absolute -bottom-5 -left-3 rounded-2xl border border-white bg-white px-4 py-3 shadow-lg sm:-left-8">
+                        <p class="text-xs text-[#8a8f85]">One day at a time</p>
+                        <p class="mt-1 text-sm font-semibold">Small steps matter ♡</p>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- Daily Check-in -->
+        <section id="check-in" class="mx-auto max-w-7xl scroll-mt-24 px-6 py-16 lg:px-10">
+
+            <div class="section-heading mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+                <div>
+                    <p class="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-sage">Start with yourself</p>
+                    <h2 class="font-serif text-4xl sm:text-5xl">How are you, really?</h2>
+                    <p class="mt-4 max-w-xl leading-7 text-[#777d73]">
+                        There's no right or wrong answer. Take a moment to notice how you're feeling.
+                    </p>
+                </div>
+
+                <span class="text-sm text-[#92978e]">Takes about 2 minutes</span>
+            </div>
+
+
+            <div class="grid gap-6 md:grid-cols-3">
+
+                <!-- Mood -->
+                <a href="check-in.html"
+                   class="feature-card group rounded-3xl border border-[#e8e9e0] bg-white p-7 transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+
+                    <div class="mb-8 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F5E8D9] text-2xl">
+                        ☺
+                    </div>
+
+                    <h3 class="text-xl font-semibold">Your mood</h3>
+                    <p class="mt-3 text-sm leading-6 text-[#7b8178]">
+                        Find a moment to name what you're feeling today.
+                    </p>
+
+                    <div class="mt-7 flex items-center justify-between text-sm font-semibold">
+                        <span>Start check-in</span>
+                        <span class="transition group-hover:translate-x-1">↗</span>
+                    </div>
+                </a>
+
+
+                <!-- Stress -->
+                <a href="check-in.html"
+                   class="feature-card group rounded-3xl border border-[#e8e9e0] bg-white p-7 transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+
+                    <div class="mb-8 flex h-12 w-12 items-center justify-center rounded-2xl bg-lavender text-2xl">
+                        ☁
+                    </div>
+
+                    <h3 class="text-xl font-semibold">Your stress</h3>
+                    <p class="mt-3 text-sm leading-6 text-[#7b8178]">
+                        Notice what's weighing on you, without judgment.
+                    </p>
+
+                    <div class="mt-7 flex items-center justify-between text-sm font-semibold">
+                        <span>Explore feelings</span>
+                        <span class="transition group-hover:translate-x-1">↗</span>
+                    </div>
+                </a>
+
+
+                <!-- Sleep -->
+                <a href="check-in.html"
+                   class="feature-card group rounded-3xl border border-[#e8e9e0] bg-white p-7 transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+
+                    <div class="mb-8 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E7EDDF] text-2xl">
+                        ☾
+                    </div>
+
+                    <h3 class="text-xl font-semibold">Your rest</h3>
+                    <p class="mt-3 text-sm leading-6 text-[#7b8178]">
+                        Reflect on your sleep and how rested you feel.
+                    </p>
+
+                    <div class="mt-7 flex items-center justify-between text-sm font-semibold">
+                        <span>Check in</span>
+                        <span class="transition group-hover:translate-x-1">↗</span>
+                    </div>
+                </a>
+
+            </div>
+        </section>
+
+
+        <!-- Activities Section -->
+
+<section
+  id="activities"
+  class="mx-4 my-8 rounded-[1.75rem] bg-[#EDF0E7] sm:mx-8 lg:mx-auto lg:my-10 lg:max-w-7xl"
+>
+  <div class="px-5 py-8 sm:px-8 sm:py-10 lg:px-12 lg:py-12">
+
+
+<div class="grid items-center gap-6 md:grid-cols-[1fr_0.9fr] md:gap-10">
+
+  <!-- Section Heading -->
+  <div>
+    <p class="mb-2 text-[11px] font-bold uppercase tracking-[0.18em] text-sage">
+      A moment for you
+    </p>
+
+    <h2 class="font-serif text-3xl leading-tight text-[#293c30] sm:text-4xl">
+      Little things<br class="hidden sm:block" />
+      that can help.
+    </h2>
+
+    <p class="mt-3 max-w-sm text-sm leading-6 text-[#777d73]">
+      Slow down, take a breath, and give yourself a little room to reset.
+    </p>
+  </div>
+
+  <!-- Breathing Exercise Card -->
+  <a
+    href="activities.html#breathing"
+    class="activity-card group flex items-center gap-4 rounded-2xl bg-white p-5 transition duration-300 hover:-translate-y-1 hover:shadow-md sm:gap-5 sm:p-6"
+  >
+
+    <!-- Icon -->
+    <div
+      class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#E5EBDD] text-2xl text-[#536b52] transition duration-300 group-hover:scale-105"
+    >
+      ◉
+    </div>
+
+    <!-- Card Content -->
+    <div class="min-w-0 flex-1">
+      <div class="mb-1 flex flex-wrap items-center gap-2">
+        <h3 class="text-base font-semibold text-[#293c30] sm:text-lg">
+          Take a breath
+        </h3>
+
+        <span class="rounded-full bg-[#F3F3ED] px-2.5 py-1 text-[10px] font-medium text-[#7b8178]">
+          2–5 min
+        </span>
+      </div>
+
+      <p class="text-sm leading-5 text-[#7b8178]">
+        A gentle breathing exercise to help you slow down.
+      </p>
+
+      <span class="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-[#536b52]">
+        Find your rhythm
+        <span class="transition-transform duration-300 group-hover:translate-x-1">↗</span>
+      </span>
+    </div>
+
+  </a>
+
+</div>
+
+  </div>
+</section>
+
+        <!-- Resources -->
+        <section id="resources" class="mx-auto max-w-7xl px-6 py-16 lg:px-10">
+
+            <div class="grid items-center gap-10 md:grid-cols-2">
+
+                <div>
+                    <p class="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-sage">Knowledge & support</p>
+
+                    <h2 class="max-w-lg font-serif text-4xl leading-tight sm:text-5xl">
+                        Sometimes, understanding is the first step.
+                    </h2>
+
+                    <p class="mt-5 max-w-lg leading-7 text-[#777d73]">
+                        Explore approachable mental wellness resources, discover helpful coping strategies, and learn when to reach out for support.
+                    </p>
+
+                    <a href="resources.html"
+                       class="mt-8 inline-flex items-center gap-3 rounded-full bg-forest px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-sage">
+                        Explore resources
+                        <span>↗</span>
+                    </a>
+                </div>
+
+
+                <div class="resource-panel rounded-[2rem] bg-[#F0ECF6] p-7 sm:p-10">
+
+                    <div class="mb-5 flex items-center gap-4">
+                        <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-xl">♡</div>
+                        <div>
+                            <p class="font-semibold">Understanding your emotions</p>
+                            <p class="mt-1 text-sm text-[#858092]">Learn at your own pace</p>
+                        </div>
+                    </div>
+
+                    <div class="h-px bg-[#dcd6e8]"></div>
+
+                    <div class="my-5 flex items-center gap-4">
+                        <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-xl">✧</div>
+                        <div>
+                            <p class="font-semibold">Everyday coping strategies</p>
+                            <p class="mt-1 text-sm text-[#858092]">Small, practical steps</p>
+                        </div>
+                    </div>
+
+                    <div class="h-px bg-[#dcd6e8]"></div>
+
+                    <div class="mt-5 flex items-center gap-4">
+                        <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-xl">☼</div>
+                        <div>
+                            <p class="font-semibold">Finding the right support</p>
+                            <p class="mt-1 text-sm text-[#858092]">You don't have to do it alone</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+        
+<!-- AI Wellness Companion -->
+<section id="companion" class="mx-auto max-w-7xl scroll-mt-24 px-6 py-16 lg:px-10">
+
+    <div class="overflow-hidden rounded-[2rem] bg-[#253D32] text-white">
+
+        <div class="grid items-center gap-10 p-7 sm:p-10 md:grid-cols-2 md:p-14">
+
+            <!-- Companion Text -->
+            <div>
+                <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm text-[#D5DFCE]">
+                    <span>✳</span>
+                    A little support, anytime
+                </div>
+
+                <h2 class="max-w-lg font-serif text-4xl leading-tight sm:text-5xl">
+                    Meet your AI wellness companion.
+                </h2>
+
+                <p class="mt-5 max-w-lg leading-7 text-white/70">
+                    Feeling overwhelmed or unsure where to start? Explore your thoughts, discover coping strategies, and find a little clarity in a supportive space.
+                </p>
+
+                <a href="companion.html"
+                   class="mt-8 inline-flex items-center gap-3 rounded-full bg-[#E5EBDD] px-6 py-3.5 text-sm font-semibold text-[#253D32] transition duration-300 hover:-translate-y-1 hover:bg-white">
+                    Talk to your companion
+                    <span>↗</span>
+                </a>
+
+                <p class="mt-4 text-xs leading-5 text-white/50">
+                    AI-generated support, not a diagnosis or a substitute for professional care.
+                </p>
+            </div>
+
+            <!-- Decorative Chat Preview -->
+            <div class="rounded-3xl border border-white/10 bg-white/[0.06] p-5 sm:p-7">
+
+                <div class="mb-6 flex items-center gap-3 border-b border-white/10 pb-5">
+                    <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#D5DFCE] text-2xl text-[#253D32]">
+                        ✳
+                    </div>
+
+                    <div>
+                        <h3 class="font-semibold">Your companion</h3>
+                        <p class="mt-1 text-xs text-white/50">A space to pause and reflect</p>
+                    </div>
+                </div>
+
+                <div class="mb-4 max-w-[90%] rounded-2xl rounded-tl-sm bg-white/10 p-4 text-sm leading-6 text-white/85">
+                    It's okay to take things one step at a time. What's been on your mind lately?
+                </div>
+
+                <div class="ml-auto max-w-[85%] rounded-2xl rounded-tr-sm bg-[#D5DFCE] p-4 text-sm leading-6 text-[#253D32]">
+                    I've been feeling a little overwhelmed.
+                </div>
+
+                <div class="mt-5 flex items-center gap-2 text-xs text-white/40">
+                    <span class="h-2 w-2 rounded-full bg-[#B9CCAE]"></span>
+                    Preview of the companion experience
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+</section>
+
+<!-- Find Support Section -->
+<section id="support"
+    class="relative overflow-hidden bg-[#f0f3eb] px-6 py-16 sm:py-20">
+
+    <div class="mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-2">
+
+        <!-- Left Content -->
+        <div>
+            <span class="text-sm font-semibold uppercase tracking-[0.18em] text-sage">
+                You don't have to do it alone
+            </span>
+
+            <h2 class="mt-4 max-w-lg font-serif text-4xl leading-tight sm:text-5xl">
+                It's okay to ask for a little
+                <span class="text-sage">help.</span>
+            </h2>
+
+            <p class="mt-5 max-w-lg leading-7 text-[#777d73]">
+                Everyone needs support sometimes. Explore helpful resources,
+                connect with professional services, or take a small step
+                towards feeling supported.
+            </p>
+
+            <div class="mt-8 flex flex-wrap gap-3">
+
+                <a href="support.html"
+                   class="inline-flex items-center gap-3 rounded-full bg-forest px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-[#244637]">
+                    Find Support
+                    <span aria-hidden="true">↗</span>
+                </a>
+
+            </div>
+        </div>
+
+
+        <!-- Right Support Card -->
+        <div class="relative">
+
+            <div class="rounded-[2rem] border border-[#e2e7dc] bg-white p-7 shadow-sm sm:p-9">
+
+                <div class="flex items-start gap-4">
+
+                    <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#e7efe3] text-xl text-forest">
+                        ♡
+                    </div>
+
+                    <div>
+                        <h3 class="text-lg font-semibold text-forest">
+                            A reminder for you
+                        </h3>
+
+                        <p class="mt-2 text-sm leading-6 text-[#777d73]">
+                            You don't need to have all the answers.
+                            Reaching out to someone you trust can be a
+                            meaningful first step.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="my-6 border-t border-[#edf0e9]"></div>
+
+                <a href="support.html#support-options"
+                   class="group flex items-center justify-between gap-4 rounded-2xl bg-[#f7f8f4] p-4 transition hover:bg-[#edf2e9]">
+
+                    <div>
+                        <p class="font-semibold text-forest">
+                            Professional support
+                        </p>
+
+                        <p class="mt-1 text-sm text-[#777d73]">
+                            Explore available support options.
+                        </p>
+                    </div>
+
+                    <span class="text-xl text-sage transition group-hover:translate-x-1"
+                          aria-hidden="true">
+                        →
+                    </span>
+
+                </a>
+
+                <a href="support.html#emergency"
+                   class="mt-3 flex items-center justify-between gap-4 rounded-2xl border border-[#f0e4df] p-4 transition hover:bg-[#fbf5f2]">
+
+                    <div>
+                        <p class="font-semibold text-[#89564b]">
+                            Need urgent help?
+                        </p>
+
+                        <p class="mt-1 text-sm text-[#777d73]">
+                            Find emergency assistance information.
+                        </p>
+                    </div>
+
+                    <span class="text-xl text-[#89564b]" aria-hidden="true">
+                        ↗
+                    </span>
+
+                </a>
+
+            </div>
+
+            <!-- Decorative element -->
+            <div class="pointer-events-none absolute -right-3 -top-4 -z-0 h-20 w-20 rounded-full bg-[#dce8d7]/60 blur-2xl">
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="border-t border-[#e8e9e0]">
+
+        <div class="mx-auto flex max-w-7xl flex-col gap-5 px-6 py-8 sm:flex-row sm:items-center sm:justify-between lg:px-10">
+
+            <a href="index.html" class="flex items-center gap-2 font-bold">
+                <span class="text-xl text-sage">✳</span>
+                the hope<span class="text-sage">.</span>
+            </a>
+
+            <p class="text-sm text-[#858a80]">
+                A gentle space for your well-being.
+            </p>
+
+          
+
+        </div>
+
+        <div class="border-t border-[#e8e9e0] px-6 py-4 text-center text-xs leading-5 text-[#92978e]">
+            The Hope is a wellness support tool, not a substitute for professional mental health care.
+        </div>
+
+    </footer>
+
+
+    <!-- JavaScript -->
+    <script src="main.js"></script>
+    <script src="auth.js"></script>
+</body>
+</html>

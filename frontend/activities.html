@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Wellness Activities | The Hope</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        sage: "#718773",
+                        forest: "#253D32",
+                        cream: "#F8F8F3",
+                        lavender: "#EAE7F4"
+                    },
+                    fontFamily: {
+                        sans: ["DM Sans", "sans-serif"],
+                        serif: ["DM Serif Display", "serif"]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="min-h-screen bg-cream font-sans text-forest">
+
+    <!-- Navbar -->
+    <header class="sticky top-0 z-50 border-b border-[#e8e9e0] bg-cream/90 backdrop-blur-lg">
+
+        <nav class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+
+            <a href="index.html" class="flex items-center gap-2.5">
+
+                <span class="flex h-10 w-10 items-center justify-center rounded-2xl bg-forest text-xl text-white">
+                    ✳
+                </span>
+
+                <span class="text-xl font-bold">
+                    the hope<span class="text-sage">.</span>
+                </span>
+
+            </a>
+
+            <a href="index.html"
+               class="rounded-full border border-forest/15 px-5 py-2.5 text-sm font-semibold transition hover:bg-forest hover:text-white">
+                ← Home
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <main class="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
+
+        <!-- Page Introduction -->
+        <section class="mb-12 text-center">
+
+            <div class="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#E5EBDD] text-2xl">
+                🌿
+            </div>
+
+            <p class="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-sage">
+                Your personal wellness space
+            </p>
+
+            <h1 class="font-serif text-4xl sm:text-5xl">
+                A little time for you.
+            </h1>
+
+            <p class="mx-auto mt-4 max-w-xl text-sm leading-7 text-[#777d73] sm:text-base">
+                Slow down, reconnect with the present, and give your
+                thoughts a little space to breathe.
+            </p>
+
+        </section>
+
+
+        <!-- Activity Navigation -->
+        <nav class="mb-10 flex flex-wrap justify-center gap-3">
+
+            <a href="#breathing"
+               class="rounded-full border border-[#e0e5da] bg-white px-5 py-2.5 text-sm transition hover:bg-[#e8eee3]">
+                Breathing
+            </a>
+
+        </nav>
+
+
+        <!-- Activities -->
+        <div class="space-y-8">
+
+
+            <!-- ================================= -->
+            <!-- 1. BREATHING EXERCISE -->
+            <!-- ================================= -->
+
+            <section id="breathing"
+                     class="scroll-mt-28 overflow-hidden rounded-[2rem] border border-[#e4e8dd] bg-white">
+
+                <div class="grid md:grid-cols-2">
+
+                    <!-- Left Content -->
+                    <div class="p-7 sm:p-10">
+
+                        <span class="inline-block rounded-full bg-[#edf3e9] px-4 py-2 text-xs font-semibold text-sage">
+                            ACTIVITY 01 · 1 MINUTE
+                        </span>
+
+                        <h2 class="mt-6 font-serif text-3xl sm:text-4xl">
+                            Just breathe.
+                        </h2>
+
+                        <p class="mt-4 text-sm leading-7 text-[#777d73]">
+                            Take a short pause. Breathe in gently through
+                            your nose and breathe out comfortably.
+                            There is no need to force your breathing.
+                        </p>
+
+                        <div class="mt-6 rounded-2xl bg-[#f7f8f3] p-5">
+
+                            <p class="text-sm font-semibold">
+                                How it works
+                            </p>
+
+                            <div class="mt-4 space-y-3 text-sm text-[#777d73]">
+
+                                <p>01. Follow the circle as it expands.</p>
+
+                                <p>02. Let it shrink as you breathe out.</p>
+
+                                <p>03. Stop whenever you feel comfortable.</p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Breathing Interactive Area -->
+                    <div class="flex flex-col items-center justify-center bg-[#f0f3eb] px-6 py-10">
+
+                        <div id="breathing-circle"
+                             class="breathing-circle flex h-44 w-44 items-center justify-center rounded-full bg-[#dce7d5]">
+
+                            <div class="flex h-32 w-32 items-center justify-center rounded-full bg-[#b9cdb2]">
+
+                                <div class="text-center">
+
+                                    <p id="breathing-phase"
+                                       class="text-sm font-semibold text-forest">
+                                        Ready?
+                                    </p>
+
+                                    <p id="breathing-count"
+                                       class="mt-1 text-3xl font-semibold text-forest">
+                                        60
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <p id="breathing-message"
+                           class="mt-7 text-center text-sm text-[#718075]"
+                           aria-live="polite">
+                            Find a comfortable position.
+                        </p>
+
+
+                        <div class="mt-6 flex flex-wrap justify-center gap-3">
+
+                            <button id="breathing-start"
+                                    type="button"
+                                    class="rounded-full bg-forest px-6 py-3 text-sm font-semibold text-white transition hover:bg-sage">
+                                Start breathing
+                            </button>
+
+                            <button id="breathing-reset"
+                                    type="button"
+                                    class="rounded-full border border-forest/20 px-6 py-3 text-sm font-semibold transition hover:bg-white">
+                                Reset
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <a href="check-in.html"
+               class="mt-6 inline-flex items-center gap-2 rounded-full bg-forest px-6 py-3.5 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-sage">
+                Return to daily check-in
+                <span>↗</span>
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="border-t border-[#e8e9e0] px-6 py-7 text-center text-xs leading-6 text-[#858a80]">
+        The Hope · A supportive space, one small step at a time.
+    </footer>
+
+
+    <script src="activities.js"></script>
+
+</body>
+</html>

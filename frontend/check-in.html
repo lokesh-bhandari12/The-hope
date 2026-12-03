@@ -1,0 +1,469 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Well-being Assessment | The Hope</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        sage: "#718773",
+                        forest: "#253D32",
+                        cream: "#F8F8F3",
+                        lavender: "#EAE7F4"
+                    },
+                    fontFamily: {
+                        sans: ["DM Sans", "sans-serif"],
+                        serif: ["DM Serif Display", "serif"]
+                    }
+                }
+            }
+        };
+    </script>
+</head>
+
+<body class="min-h-screen bg-cream font-sans text-forest">
+
+    <!-- Navbar -->
+    <header class="sticky top-0 z-50 border-b border-[#e8e9e0] bg-cream/90 backdrop-blur-lg">
+        <nav class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+
+            <a href="index.html" class="flex items-center gap-2.5">
+                <span class="flex h-10 w-10 items-center justify-center rounded-2xl bg-forest text-xl text-white">
+                    ✳
+                </span>
+
+                <span class="text-xl font-bold">
+                    the hope<span class="text-sage">.</span>
+                </span>
+            </a>
+
+            <a href="index.html"
+               class="rounded-full border border-forest/15 px-5 py-2.5 text-sm font-semibold transition hover:bg-forest hover:text-white">
+                ← Back home
+            </a>
+
+        </nav>
+    </header>
+
+
+    <main id="checkin-content" class="hidden mx-auto max-w-7xl px-4 py-8">
+
+        <!-- Heading -->
+        <section class="mb-10 text-center">
+
+            <div class="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#E5EBDD] text-2xl">
+                ♡
+            </div>
+
+            <p class="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-sage">
+                A moment for yourself
+            </p>
+
+            <h1 class="font-serif text-4xl sm:text-5xl">
+                How have you been feeling?
+            </h1>
+
+            <p class="mx-auto mt-4 max-w-xl text-sm leading-7 text-[#777d73] sm:text-base">
+                Take a quiet moment to reflect on your well-being
+                over the past two weeks. There are no right or wrong
+                answers. Choose the response that best describes you.
+            </p>
+
+        </section>
+
+
+        <!-- WHO-5 Form -->
+        <form id="checkin-form"
+              class="space-y-8 rounded-[2rem] border border-[#e8e9e0] bg-white p-6 shadow-[0_15px_50px_rgba(37,61,50,0.04)] sm:p-10">
+
+            <div class="rounded-2xl bg-[#F5F7F1] p-4">
+                <p class="text-sm leading-6 text-[#718075]">
+                    <strong class="text-forest">About this assessment</strong><br>
+                    The WHO-5 Well-Being Index is a five-question
+                    self-report measure of mental well-being.
+                </p>
+            </div>
+
+
+            <!-- Question 1 -->
+            <fieldset class="space-y-4">
+                <legend class="text-lg font-semibold leading-7">
+                    1. I have felt cheerful and in good spirits.
+                </legend>
+
+                <div class="grid gap-2 sm:grid-cols-2">
+                    <label class="option-card">
+                        <input type="radio" name="q1" value="5" required>
+                        <span>All of the time</span>
+                    </label>
+
+                    <label class="option-card">
+                        <input type="radio" name="q1" value="4">
+                        <span>Most of the time</span>
+                    </label>
+
+                    <label class="option-card">
+                        <input type="radio" name="q1" value="3">
+                        <span>More than half the time</span>
+                    </label>
+
+                    <label class="option-card">
+                        <input type="radio" name="q1" value="2">
+                        <span>Less than half the time</span>
+                    </label>
+
+                    <label class="option-card">
+                        <input type="radio" name="q1" value="1">
+                        <span>Some of the time</span>
+                    </label>
+
+                    <label class="option-card">
+                        <input type="radio" name="q1" value="0">
+                        <span>At no time</span>
+                    </label>
+                </div>
+            </fieldset>
+
+
+            <div class="h-px bg-[#edf0e8]"></div>
+
+
+            <!-- Question 2 -->
+            <fieldset class="space-y-4">
+                <legend class="text-lg font-semibold leading-7">
+                    2. I have felt calm and relaxed.
+                </legend>
+
+                <div class="grid gap-2 sm:grid-cols-2">
+                    <label class="option-card">
+                        <input type="radio" name="q2" value="5" required>
+                        <span>All of the time</span>
+                    </label>
+
+                    <label class="option-card">
+                        <input type="radio" name="q2" value="4">
+                        <span>Most of the time</span>
+                    </label>
+
+                    <label class="option-card">
+                        <input type="radio" name="q2" value="3">
+                        <span>More than half the time</span>
+                    </label>
+
+                    <label class="option-card">
+                        <input type="radio" name="q2" value="2">
+                        <span>Less than half the time</span>
+                    </label>
+
+                    <label class="option-card">
+                        <input type="radio" name="q2" value="1">
+                        <span>Some of the time</span>
+                    </label>
+
+                    <label class="option-card">
+                        <input type="radio" name="q2" value="0">
+                        <span>At no time</span>
+                    </label>
+                </div>
+            </fieldset>
+
+
+            <div class="h-px bg-[#edf0e8]"></div>
+
+
+            <!-- Question 3 -->
+            <fieldset class="space-y-4">
+                <legend class="text-lg font-semibold leading-7">
+                    3. I have felt active and vigorous.
+                </legend>
+
+                <div class="grid gap-2 sm:grid-cols-2">
+                    <label class="option-card">
+                        <input type="radio" name="q3" value="5" required>
+                        <span>All of the time</span>
+                    </label>
+
+                    <label class="option-card">
+                        <input type="radio" name="q3" value="4">
+                        <span>Most of the time</span>
+                    </label>
+
+                    <label class="option-card">
+                        <input type="radio" name="q3" value="3">
+                        <span>More than half the time</span>
+                    </label>
+
+                    <label class="option-card">
+                        <input type="radio" name="q3" value="2">
+                        <span>Less than half the time</span>
+                    </label>
+
+                    <label class="option-card">
+                        <input type="radio" name="q3" value="1">
+                        <span>Some of the time</span>
+                    </label>
+
+                    <label class="option-card">
+                        <input type="radio" name="q3" value="0">
+                        <span>At no time</span>
+                    </label>
+                </div>
+            </fieldset>
+
+
+            <div class="h-px bg-[#edf0e8]"></div>
+
+
+            <!-- Question 4 -->
+            <fieldset class="space-y-4">
+                <legend class="text-lg font-semibold leading-7">
+                    4. I woke up feeling fresh and rested.
+                </legend>
+
+                <div class="grid gap-2 sm:grid-cols-2">
+                    <label class="option-card">
+                        <input type="radio" name="q4" value="5" required>
+                        <span>All of the time</span>
+                    </label>
+
+                    <label class="option-card">
+                        <input type="radio" name="q4" value="4">
+                        <span>Most of the time</span>
+                    </label>
+
+                    <label class="option-card">
+                        <input type="radio" name="q4" value="3">
+                        <span>More than half the time</span>
+                    </label>
+
+                    <label class="option-card">
+                        <input type="radio" name="q4" value="2">
+                        <span>Less than half the time</span>
+                    </label>
+
+                    <label class="option-card">
+                        <input type="radio" name="q4" value="1">
+                        <span>Some of the time</span>
+                    </label>
+
+                    <label class="option-card">
+                        <input type="radio" name="q4" value="0">
+                        <span>At no time</span>
+                    </label>
+                </div>
+            </fieldset>
+
+
+            <div class="h-px bg-[#edf0e8]"></div>
+
+
+            <!-- Question 5 -->
+            <fieldset class="space-y-4">
+                <legend class="text-lg font-semibold leading-7">
+                    5. My daily life has been filled with things that interest me.
+                </legend>
+
+                <div class="grid gap-2 sm:grid-cols-2">
+                    <label class="option-card">
+                        <input type="radio" name="q5" value="5" required>
+                        <span>All of the time</span>
+                    </label>
+
+                    <label class="option-card">
+                        <input type="radio" name="q5" value="4">
+                        <span>Most of the time</span>
+                    </label>
+
+                    <label class="option-card">
+                        <input type="radio" name="q5" value="3">
+                        <span>More than half the time</span>
+                    </label>
+
+                    <label class="option-card">
+                        <input type="radio" name="q5" value="2">
+                        <span>Less than half the time</span>
+                    </label>
+
+                    <label class="option-card">
+                        <input type="radio" name="q5" value="1">
+                        <span>Some of the time</span>
+                    </label>
+
+                    <label class="option-card">
+                        <input type="radio" name="q5" value="0">
+                        <span>At no time</span>
+                    </label>
+                </div>
+            </fieldset>
+
+
+            <!-- API error message -->
+            <p id="form-error"
+               class="hidden rounded-xl bg-red-50 p-4 text-sm leading-6 text-red-700"
+               role="alert"></p>
+
+
+            <!-- Submit -->
+            <button id="submit-button"
+                    type="submit"
+                    class="flex w-full items-center justify-center gap-3 rounded-full bg-forest px-6 py-4 text-sm font-semibold text-white transition duration-300 hover:-translate-y-0.5 hover:bg-sage disabled:cursor-not-allowed disabled:opacity-60">
+                Calculate my well-being score
+                <span>↗</span>
+            </button>
+
+            <p class="text-center text-xs leading-6 text-[#92978e]">
+                This assessment is not a diagnosis or a substitute
+                for professional care.
+            </p>
+
+        </form>
+
+
+        <!-- Results -->
+        <section id="results"
+                 class="mt-10 hidden scroll-mt-28"
+                 aria-live="polite">
+
+            <div class="rounded-[2rem] border border-[#e2e8dc] bg-white p-6 shadow-[0_15px_50px_rgba(37,61,50,0.04)] sm:p-9">
+
+                <div class="text-center">
+
+                    <span class="inline-block rounded-full bg-[#EDF3E9] px-4 py-2 text-xs font-bold tracking-[0.15em] text-sage">
+                        YOUR WHO-5 RESULT
+                    </span>
+
+                    <h2 class="mt-5 font-serif text-3xl sm:text-4xl">
+                        Your well-being score
+                    </h2>
+
+                    <p class="mt-3 text-sm leading-6 text-[#858a80]">
+                        Based on your responses about the past two weeks.
+                    </p>
+
+                </div>
+
+
+                <!-- Score Card -->
+                <div class="mt-8 rounded-3xl bg-[#F5F7F1] p-6 text-center sm:p-8">
+
+                    <p class="text-sm font-medium text-[#718075]">
+                        WHO-5 percentage score
+                    </p>
+
+                    <div class="mt-3 flex items-baseline justify-center gap-2">
+                        <span id="wellness-score"
+                              class="font-serif text-6xl text-forest">0</span>
+
+                        <span class="text-lg text-[#858a80]">/ 100</span>
+                    </div>
+
+                    <p id="raw-score"
+                       class="mt-2 text-sm text-[#718075]">
+                        Raw score: 0 / 25
+                    </p>
+
+                    <div class="mx-auto mt-6 h-2.5 w-full max-w-sm overflow-hidden rounded-full bg-[#E1E7DD]">
+                        <div id="score-progress"
+                             class="h-full rounded-full bg-sage transition-all duration-700"
+                             style="width: 0%">
+                        </div>
+                    </div>
+
+                    <h3 id="score-title"
+                        class="mt-6 text-xl font-semibold text-forest">
+                        Your result
+                    </h3>
+
+                    <p id="score-description"
+                       class="mx-auto mt-2 max-w-md text-sm leading-7 text-[#718075]">
+                    </p>
+
+                </div>
+
+
+                <div class="mt-6 rounded-3xl border border-[#e8e9e0] p-6">
+                    <h3 class="text-lg font-semibold">
+                        What does this mean?
+                    </h3>
+
+                    <p class="mt-2 text-sm leading-7 text-[#858a80]">
+                        The WHO-5 measures self-reported well-being.
+                        A score below 50 may indicate reduced well-being
+                        and that further assessment could be helpful.
+                        Your score alone cannot determine whether you
+                        have a mental health condition.
+                    </p>
+
+                    <a href="support.html"
+                       class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-sage underline underline-offset-4">
+                        Explore support options →
+                    </a>
+                </div>
+
+
+                <div class="mt-7 text-center">
+                    <button id="edit-checkin"
+                            type="button"
+                            class="rounded-full border border-forest/20 px-6 py-3 text-sm font-semibold transition hover:bg-[#F5F7F1]">
+                        Edit my answers
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+
+    <footer class="mt-12 border-t border-[#e8e9e0] px-6 py-7 text-center text-xs leading-6 text-[#858a80]">
+        <p>The Hope · A supportive space, not a replacement for professional care.</p>
+
+        <p class="mx-auto mt-2 max-w-2xl">
+            Assessment: WHO-5 Well-Being Index.
+            World Health Organization, 2024.
+            Licensed under CC BY-NC-SA 3.0 IGO.
+            <a class="underline"
+               href="https://www.who.int/publications/m/item/WHO-UCN-MSD-MHE-2024.01"
+               target="_blank"
+               rel="noopener noreferrer">Official questionnaire and licensing details</a>.
+        </p>
+    </footer>
+
+
+    <script src="check-in.js"></script>
+    <script src="auth.js"></script>
+
+<script>
+    (async function () {
+        const user = await requireLogin();
+
+        if (!user) return;
+
+        document
+            .getElementById("checkin-content")
+            .classList.remove("hidden");
+
+        const script = document.createElement("script");
+        script.src = "check-in.js";
+        document.body.appendChild(script);
+    })();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,413 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f8f8f3">
+
+    <title>AI Companion | The Hope</title>
+    <meta
+        name="description"
+        content="A gentle space to reflect, talk things through, and find your next small step."
+    >
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap"
+        rel="stylesheet"
+    >
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        sage: "#718773",
+                        forest: "#253D32",
+                        cream: "#F8F8F3",
+                        lavender: "#EAE7F4",
+                        muted: "#858A80",
+                        line: "#E7E9DF"
+                    },
+                    fontFamily: {
+                        sans: ["DM Sans", "sans-serif"],
+                        display: ["DM Serif Display", "serif"]
+                    },
+                    boxShadow: {
+                        soft: "0 12px 40px rgba(37, 61, 50, 0.055)"
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "DM Sans", sans-serif;
+        }
+
+        .page-enter {
+            animation: appear 0.65s ease both;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message-in {
+            animation: messageIn 0.25s ease both;
+        }
+
+        @keyframes messageIn {
+            from {
+                opacity: 0;
+                transform: translateY(6px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .suggestion-btn {
+            transition: background-color 0.2s, border-color 0.2s,
+                        transform 0.2s;
+        }
+
+        .suggestion-btn:hover {
+            transform: translateY(-2px);
+            border-color: #b7c5b2;
+            background: #f0f3eb;
+        }
+
+        #chat-input:focus {
+            outline: none;
+        }
+
+        #chat-input:disabled {
+            opacity: 0.65;
+        }
+
+        #chat-messages {
+            scrollbar-width: thin;
+            scrollbar-color: #d9dfd3 transparent;
+        }
+
+        #chat-messages > div {
+            animation: messageIn 0.25s ease both;
+        }
+
+        button:focus-visible,
+        a:focus-visible,
+        textarea:focus-visible {
+            outline: 2px solid #718773;
+            outline-offset: 3px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body class="min-h-screen bg-cream text-forest">
+
+    <!-- Navigation -->
+    <header class="sticky top-0 z-20 border-b border-line bg-cream/90 backdrop-blur-xl">
+        <nav class="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-12">
+
+            <a href="index.html" class="flex items-center gap-2.5" aria-label="The Hope home">
+                <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-forest text-lg text-white">
+                    ✳
+                </span>
+
+                <span class="font-display text-2xl tracking-tight">
+                    the hope<span class="text-sage">.</span>
+                </span>
+            </a>
+
+            <div class="hidden items-center gap-7 text-sm text-forest/70 md:flex">
+                <a href="index.html" class="transition hover:text-sage">Home</a>
+                <a href="check-in.html" class="transition hover:text-sage">Daily check-in</a>
+                <a href="activities.html" class="transition hover:text-sage">Activities</a>
+                <a href="resources.html" class="transition hover:text-sage">Resources</a>
+            </div>
+
+            <a
+                href="support.html"
+                class="rounded-full border border-line px-4 py-2 text-sm font-medium transition hover:border-sage hover:bg-white"
+            >
+                Get support
+            </a>
+            <div class="flex items-center gap-3">
+    <span id="user-name" class="text-sm font-semibold text-forest"></span>
+    <div id="auth-links" class="flex items-center gap-3"></div>
+</div>
+        </nav>
+    </header>
+
+    <!-- Main page -->
+  <main id="companion-content"
+      class="hidden mx-auto max-w-7xl px-4 py-8 sm:px-8 sm:py-12 lg:px-12">
+
+        <!-- Page heading -->
+        <section class="page-enter mb-8">
+            <div class="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-sage">
+                <span class="h-1.5 w-1.5 rounded-full bg-sage"></span>
+                Your personal space
+            </div>
+
+            <h1 class="font-display text-4xl leading-tight tracking-tight sm:text-5xl">
+                A little space to <span class="italic text-sage">breathe.</span>
+            </h1>
+
+            <p class="mt-3 max-w-xl text-sm leading-7 text-forest/65 sm:text-base">
+                Whatever is on your mind, you can start here.
+                No pressure to have all the answers.
+            </p>
+        </section>
+
+        <!-- Chat layout -->
+        <section class="page-enter grid items-start gap-6 lg:grid-cols-[300px_minmax(0,1fr)]">
+
+            <!-- Left information panel -->
+            <aside class="space-y-5">
+
+                <div class="overflow-hidden rounded-3xl bg-forest p-6 text-white shadow-soft">
+                    <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10 text-2xl">
+                        ✳
+                    </div>
+
+                    <p class="text-xs font-medium uppercase tracking-[0.18em] text-white/55">
+                        The Hope Companion
+                    </p>
+
+                    <h2 class="mt-3 font-display text-3xl leading-snug">
+                        You don't have to figure it all out today.
+                    </h2>
+
+                    <p class="mt-4 text-sm leading-7 text-white/70">
+                        Talk through your thoughts, explore what you're feeling,
+                        or take a moment to slow down.
+                    </p>
+
+                    <div class="mt-6 flex items-center gap-2 border-t border-white/15 pt-4">
+                        <span class="h-2 w-2 rounded-full bg-[#B9D0AE]"></span>
+                        <span class="text-xs text-white/70">AI companion connected through your backend</span>
+                    </div>
+                </div>
+
+                <div class="rounded-3xl border border-line bg-white/70 p-5">
+                    <div class="mb-4 flex items-center justify-between">
+                        <h3 class="font-semibold">Not sure where to start?</h3>
+                        <span class="text-lg text-sage">♡</span>
+                    </div>
+
+                    <p class="mb-4 text-sm leading-6 text-forest/60">
+                        Choose a thought to begin with. You can change the words
+                        or simply write your own message.
+                    </p>
+
+                    <div class="space-y-2">
+                        <button
+                            type="button"
+                            class="suggestion-btn w-full rounded-2xl border border-line bg-cream p-3.5 text-left text-sm leading-6"
+                            data-prompt="I've been feeling stressed lately. Can you help me work through it?"
+                        >
+                            <span class="mb-1 block text-base">🌿</span>
+                            I've been feeling stressed
+                        </button>
+
+                        <button
+                            type="button"
+                            class="suggestion-btn w-full rounded-2xl border border-line bg-cream p-3.5 text-left text-sm leading-6"
+                            data-prompt="I'm worried about my future and don't know where to start."
+                        >
+                            <span class="mb-1 block text-base">☁</span>
+                            I'm worried about the future
+                        </button>
+
+                        <button
+                            type="button"
+                            class="suggestion-btn w-full rounded-2xl border border-line bg-cream p-3.5 text-left text-sm leading-6"
+                            data-prompt="Can you guide me through a gentle way to relax for a moment?"
+                        >
+                            <span class="mb-1 block text-base">☾</span>
+                            I need a moment to relax
+                        </button>
+
+                        <button
+                            type="button"
+                            class="suggestion-btn w-full rounded-2xl border border-line bg-cream p-3.5 text-left text-sm leading-6"
+                            data-prompt="I don't really know how I'm feeling today. Can you help me reflect?"
+                        >
+                            <span class="mb-1 block text-base">✎</span>
+                            I want to understand my feelings
+                        </button>
+                    </div>
+                </div>
+
+                <div class="rounded-2xl bg-lavender/70 p-4">
+                    <p class="text-sm font-semibold">A gentle reminder</p>
+                    <p class="mt-2 text-xs leading-6 text-forest/65">
+                        You can take your time. Share only what you're comfortable
+                        sharing, and remember that asking a trusted person for
+                        support is always okay.
+                    </p>
+                </div>
+            </aside>
+
+            <!-- Chat panel -->
+            <div class="flex min-h-[640px] flex-col overflow-hidden rounded-3xl border border-line bg-white shadow-soft lg:min-h-[760px]">
+
+                <!-- Chat header -->
+                <div class="flex items-center justify-between border-b border-line px-5 py-4 sm:px-7">
+                    <div class="flex items-center gap-3">
+                        <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#E5EBDD] text-xl">
+                            ✳
+                        </div>
+
+                        <div>
+                            <h2 class="font-semibold">Your companion</h2>
+                            <p class="mt-0.5 text-xs text-muted">
+                                A conversation, at your own pace
+                            </p>
+                        </div>
+                    </div>
+
+                    <button
+                        id="clear-chat"
+                        type="button"
+                        class="rounded-full border border-line px-3.5 py-2 text-xs font-medium text-forest/70 transition hover:bg-cream hover:text-forest"
+                        aria-label="Start a new conversation"
+                    >
+                        <span class="sm:hidden">Reset</span>
+                        <span class="hidden sm:inline">New conversation ↺</span>
+                    </button>
+                </div>
+
+                <!-- Privacy notice -->
+                <div class="mx-4 mt-4 flex gap-2 rounded-xl bg-cream px-4 py-3 sm:mx-6">
+                    <span class="mt-0.5 text-sage">♡</span>
+                    <p class="text-xs leading-5 text-forest/65">
+                        This is an AI wellness companion, not a therapist or
+                        diagnostic service. Avoid sharing passwords or other
+                        sensitive personal information.
+                    </p>
+                </div>
+
+                <!-- Messages -->
+                <div
+                    id="chat-messages"
+                    class="flex-1 space-y-5 overflow-y-auto px-4 py-6 sm:px-7 sm:py-8"
+                    aria-live="polite"
+                    aria-label="Chat messages"
+                >
+                    <!-- Initial assistant message -->
+                    <div class="flex items-start gap-3">
+                        <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#E5EBDD] text-sm">
+                            ✳
+                        </div>
+
+                        <div class="max-w-[90%] rounded-2xl rounded-tl-sm bg-[#F3F4EE] px-4 py-3.5 text-sm leading-7 text-forest sm:max-w-[80%]">
+                            Hi there. ♡<br><br>
+                            I'm glad you're here. You don't need to have
+                            everything figured out. We can take things one
+                            step at a time.<br><br>
+                            What's been on your mind lately?
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chat composer -->
+                <div class="border-t border-line bg-white p-4 sm:p-6">
+                    <form id="chat-form" class="relative">
+                        <label for="chat-input" class="sr-only">
+                            Write your message
+                        </label>
+
+                        <textarea
+                            id="chat-input"
+                            name="message"
+                            rows="1"
+                            maxlength="2000"
+                            placeholder="Write whatever is on your mind..."
+                            class="w-full resize-none rounded-2xl border border-line bg-cream px-4 py-4 pr-16 text-sm leading-6 text-forest placeholder:text-muted/80 focus:border-sage"
+                            style="min-height: 58px; max-height: 128px;"
+                            required
+                        ></textarea>
+
+                        <button
+                            type="submit"
+                            aria-label="Send message"
+                            class="absolute bottom-2.5 right-2.5 flex h-10 w-10 items-center justify-center rounded-xl bg-forest text-lg text-white transition hover:bg-sage disabled:cursor-not-allowed disabled:opacity-50"
+                        >
+                            ↑
+                        </button>
+                    </form>
+
+                    <div class="mt-3 flex items-center justify-between gap-3 px-1">
+                        <p class="text-[11px] leading-5 text-muted">
+                            Take a breath. There's no rush.
+                        </p>
+
+                        <p class="shrink-0 text-[11px] text-muted">
+                            AI-generated responses
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="mt-10 flex flex-col gap-2 border-t border-line pt-5 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
+            <p>the hope. — small steps still count.</p>
+            <p>For urgent or crisis support, contact local emergency services or someone you trust.</p>
+        </footer>
+
+    </main>
+
+    <script src="auth.js"></script>
+<script>
+    (async function () {
+        const user = await requireLogin();
+
+        if (!user) return;
+
+        const content = document.getElementById("companion-content");
+        content.classList.remove("hidden");
+
+        // Initialize the chat only after authentication succeeds.
+        const chatScript = document.createElement("script");
+        chatScript.src = "companion.js";
+        document.body.appendChild(chatScript);
+    })();
+</script>
+</body>
+</html>
