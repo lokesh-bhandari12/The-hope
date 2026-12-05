@@ -9,7 +9,7 @@
 
 **The Hope** is an accessible, web-based mental wellness support platform designed as an **MCA Mini Project**. It provides individuals with a safe, simple, and stigma-free digital space for self-reflection, guided self-care activities, supportive AI conversation, and curated mental health resources.
 
-🌐 **Live Frontend Demo:** [https://the-hope-3287tr1hr-alpha-d5b3.vercel.app/](https://the-hope-3287tr1hr-alpha-d5b3.vercel.app/)
+🌐 **Live Frontend Demo:** [https://the-hope-rho.vercel.app/](https://the-hope-rho.vercel.app/)
 
 ---
 
